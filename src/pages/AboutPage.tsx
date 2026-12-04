@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import {
   fadeIn,
   fadeInUp,
@@ -7,6 +8,11 @@ import {
   staggerContainer,
 } from "../animations";
 import { tokens } from "../tokens";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0 },
+};
 
 const principles = [
   {
@@ -85,6 +91,9 @@ const contributionSteps = [
 ];
 
 export function AboutPage() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
+
   return (
     <main
       className="min-h-screen text-base leading-relaxed"
@@ -139,7 +148,10 @@ export function AboutPage() {
         className={`${tokens.spacing.container} ${tokens.spacing.section} flex flex-col ${tokens.spacing.gap}`}
       >
         <motion.section
-          {...fadeInUp}
+          ref={ref}
+          variants={fadeUp}
+          initial="hidden"
+          animate={isInView ? "show" : "hidden"}
           aria-labelledby="purpose-title"
           className={`grid lg:grid-cols-2 ${tokens.spacing.gap}`}
         >

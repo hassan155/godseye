@@ -1,35 +1,125 @@
-# React + TypeScript + Vite
+# God's Eye
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An open-source, Google Earth-inspired 3D globe web application for exploring the planet and viewing live public camera feeds. Built with modern React, TypeScript, CesiumJS, Tailwind CSS, and Vite.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Google Earth-inspired 3D Globe**: Smooth navigation, full 3D rotation, pitch, zoom, and terrain control powered by CesiumJS.
+- **Pinpoint Public Live Feeds**: Curated public cameras and feeds across major world locations (Tokyo, Times Square, Eiffel Tower, Sydney Opera House, and more) with embedded live players and status badges.
+- **Location Explorer & Search**: Instant place lookup via OpenStreetMap Nominatim (100% free, zero keys required) with support for optional Google Geocoding.
+- **Zero-Key Onboarding**: Launch and run immediately without paying or creating API accounts. Fully functional in free open mode.
+- **Custom API Key Support**: Power users can optionally connect Google Photorealistic 3D Tiles and Windy Webcams API keys directly in the client settings (stored strictly in local browser storage, never transmitted to a backend).
+- **Google Earth Aesthetic**: Dark spatial HUD styling, telemetry overlays, quick coordinate jumping, and minimalist controls.
+- **Fully Modular & Tested**: Clean separation of geospatial utilities, Cesium engine lifecycle, camera providers, configuration storage, and UI panels covered by unit and integration tests.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+---
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- **Framework**: React 19 + TypeScript
+- **3D Globe Engine**: CesiumJS (`cesium` + `vite-plugin-static-copy` for asset delivery)
+- **Styling**: Tailwind CSS + custom design tokens matching Google Earth spatial HUD
+- **Icons**: Lucide React
+- **Testing**: Vitest + React Testing Library + jsdom
+- **Linter**: Oxlint
+- **Bundler**: Vite
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+---
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ or 20+
+- npm or pnpm
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/hassan155/godseye.git
+cd godseye
+
+# Install dependencies
+npm install
+
+# Start the local development server
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Visit `http://localhost:5173` to explore the globe.
+
+### Running Tests and Lint
+
+```bash
+# Run unit and integration tests
+npm test
+
+# Run Oxlint
+npm run lint
+
+# Build production bundle
+npm run build
+```
+
+---
+
+## How to Build & Deploy to NOVA (runnova.ai)
+
+You can build and deploy God's Eye directly to your own NOVA account directly from the command line using NOVA CLI.
+
+### 1. Install & Authenticate with NOVA CLI
+
+If you haven't installed the NOVA CLI:
+```bash
+# Verify your CLI installation or install via npm
+npm install -g @nova/cli
+# or use your preferred package manager
+```
+
+Log in to your account:
+```bash
+nova auth login
+```
+Follow the browser or token prompt to connect your account at [runnova.ai](https://runnova.ai).
+
+### 2. Verify Your Build Locally
+
+Ensure all production assets compile cleanly:
+```bash
+npm run build
+```
+This produces the static distribution bundle in `./dist/`.
+
+### 3. Deploy to NOVA
+
+Deploy the production build directly from the root of the project:
+```bash
+nova deploy --prod
+```
+Or if deploying static output directly:
+```bash
+nova deploy ./dist --name godseye
+```
+
+You can view your deployment logs and live URL in your terminal or at [runnova.ai](https://runnova.ai).
+
+---
+
+## Contributing
+
+Contributions are welcome! Please feel free to open issues or submit pull requests:
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Ensure all tests and lint checks pass (`npm test && npm run lint && npm run build`)
+4. Commit your changes with clear, concise commit messages
+5. Open a Pull Request
+
+---
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.

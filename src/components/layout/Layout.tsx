@@ -1,12 +1,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { tokens } from "../../tokens";
+import { fadeIn } from "../../animations";
+import { Logo } from "../brand/Logo";
 
-const pageTransition = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  exit: { opacity: 0 },
-};
+const pageTransition = fadeIn;
 
 const navigation = [
   { label: "Explorer", to: "/", end: true },
@@ -15,30 +13,7 @@ const navigation = [
 ];
 
 function OrbitalMark() {
-  return (
-    <span
-      className={`flex h-10 w-10 shrink-0 items-center justify-center ${tokens.radius.md}`}
-      style={{
-        backgroundColor: tokens.color.accent,
-        color: tokens.color.onAccent,
-      }}
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 40 40"
-        className="h-7 w-7"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <ellipse cx="20" cy="20" rx="16" ry="7" transform="rotate(-28 20 20)" />
-        <circle cx="20" cy="20" r="8" />
-        <circle cx="20" cy="20" r="2.5" fill="currentColor" stroke="none" />
-        <path d="M20 4v4M20 32v4M4 20h4M32 20h4" opacity="0.7" />
-      </svg>
-    </span>
-  );
+  return <Logo compact />;
 }
 
 export default function Layout() {

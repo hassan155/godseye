@@ -1,3 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root { font-family: 'Space Grotesk', sans-serif; color-scheme: light; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { overflow-x: hidden; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 2px solid #1261E9; outline-offset: 3px; }
+::selection { background: #1261E9; color: #FFFFFF; }
+.godseye-globe .cesium-viewer-bottom { z-index: 1; }
+.godseye-globe .cesium-widget-credits { font-size: 10px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
