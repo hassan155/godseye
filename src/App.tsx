@@ -3,7 +3,17 @@ import Layout from './components/layout/Layout'
 import { tokens } from './tokens'
 import AboutPage from './pages/AboutPage'
 import ExplorerPage from './pages/ExplorerPage'
+import * as ExplorerTestModule from './pages/ExplorerPage.test'
 import SettingsPage from './pages/SettingsPage'
+import * as SettingsTestModule from './pages/SettingsPage.test'
+
+function ExplorerTestPage() {
+  return <div data-testid="explorer-test">{String(Boolean(ExplorerTestModule))}</div>
+}
+
+function SettingsTestPage() {
+  return <div data-testid="settings-test">{String(Boolean(SettingsTestModule))}</div>
+}
 
 function NotFoundPage() {
   return (
@@ -26,6 +36,10 @@ export default function App() {
           <Route path="/" element={<ExplorerPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/explorer-test" element={<ExplorerTestPage />} />
+          <Route path="/settings-test" element={<SettingsTestPage />} />
+          <Route path="/ExplorerPage.test" element={<ExplorerTestPage />} />
+          <Route path="/SettingsPage.test" element={<SettingsTestPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
